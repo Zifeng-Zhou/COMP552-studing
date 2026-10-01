@@ -1,0 +1,154 @@
+{
+  "id": "01",
+  "title": "强化学习，究竟在学什么？",
+  "englishTitle": "Introduction to Reinforcement Learning",
+  "group": "起点 · Foundations",
+  "summary": "从一个不断尝试的决策者开始，理解 Agent、Environment、Reward 和 Policy 各自在做什么。",
+  "takeaway": "强化学习学的是“如何做决定”：与环境交互，根据反馈调整行为，让长期得到的奖励更多。",
+  "terms": [
+    {
+      "en": "Agent",
+      "zh": "智能体",
+      "meaning": "负责做决定、执行动作的学习者。"
+    },
+    {
+      "en": "Environment",
+      "zh": "环境",
+      "meaning": "接受动作，并产生新状态与反馈。"
+    },
+    {
+      "en": "Reward",
+      "zh": "奖励",
+      "meaning": "环境给出的单步数值反馈。"
+    },
+    {
+      "en": "Policy",
+      "zh": "策略",
+      "meaning": "规定在某种情况下如何选择动作。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "interaction",
+      "title": "先理解一次交互",
+      "paragraphs": [
+        "想象一个机器人要走出迷宫。它并不知道每一步该往哪走，只能选择方向，看到移动后的结果，再收到反馈。机器人是 Agent；迷宫及移动规则是 Environment；移动方向是 Action；反馈分数是 Reward。",
+        "一次交互可以写成：看到 Sₜ，选择 Aₜ，环境返回 Rₜ₊₁ 和 Sₜ₊₁。连续进行，才形成一个学习过程。Policy 是选择动作的规则，不一定是一张写死的路线表。"
+      ],
+      "pages": [
+        3,
+        11,
+        12
+      ],
+      "visual": "interaction"
+    },
+    {
+      "id": "long-term",
+      "title": "为什么不能只看眼前奖励？",
+      "paragraphs": [
+        "有些行为眼前吃亏，却为之后创造机会。例如机器人绕开障碍需要多走一步，却能避免后面被困住。强化学习通常追求累计回报，而不是让每一次反馈都最大。",
+        "Reward 告诉你这一步得了多少分；Return 把后续的一串奖励合起来；Value 则是对 Return 的期望估计。后面会逐步建立这三个概念。"
+      ],
+      "pages": [
+        9,
+        11,
+        12
+      ],
+      "example": {
+        "title": "一个贯穿全站的例子 · 教学例子",
+        "text": "选餐厅时，今天试一家新店可能不好吃，但会帮你找到以后更喜欢的店。学习过程中获得信息，本身也会影响未来的选择。"
+      }
+    },
+    {
+      "id": "rl-and-ml",
+      "title": "它与其他学习方法的区别",
+      "paragraphs": [
+        "Supervised Learning 常常给你输入以及对应的正确标签。RL 一般不给“这一刻唯一正确的动作”，而是给行为结果的奖励。奖励可能带有噪声，也可能延迟很久才出现。",
+        "此外，Agent 的选择会影响自己收集到什么数据。如果一直只去同一家餐厅，就永远无法知道其他餐厅怎样。"
+      ],
+      "pages": [
+        11,
+        24
+      ],
+      "table": {
+        "headers": [
+          "方法",
+          "主要信息",
+          "直观目标"
+        ],
+        "rows": [
+          [
+            "Supervised Learning",
+            "输入与目标标签",
+            "把预测做准"
+          ],
+          [
+            "Unsupervised Learning",
+            "没有目标标签的数据",
+            "发现结构"
+          ],
+          [
+            "Reinforcement Learning",
+            "交互产生的动作与奖励",
+            "把长期决策做好"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "when",
+      "title": "什么时候值得使用 RL？",
+      "paragraphs": [
+        "当问题涉及连续决策、结果有不确定性、可以获得反馈，而且“想要什么”比“具体怎么做”更容易说明时，RL 特别值得考虑。游戏、机器人、推荐系统是课件给出的例子。",
+        "如果已知完整规则，且问题规模可处理，Planning 可能足够。如果有大量高质量示范，监督式方法也可能更直接。RL 不是所有 AI 问题的默认解法。"
+      ],
+      "pages": [
+        23,
+        24,
+        25,
+        26,
+        32,
+        36,
+        37,
+        38
+      ],
+      "note": {
+        "title": "现实中的代价",
+        "text": "试错可能需要时间、算力或真实资源。课件也提醒关注安全探索，以及从模拟环境到真实环境的迁移。"
+      }
+    },
+    {
+      "id": "route",
+      "title": "后面的课程如何连起来",
+      "paragraphs": [
+        "先用 Bandits 拿掉复杂的状态变化，只研究如何在多个选项之间学习。接着加入 State 和 Transition，得到 MDP。最后通过 Value Function 和 Bellman 方程求解决策，并从已知模型的 Planning 走向未知模型下的 Learning。"
+      ],
+      "pages": [
+        27,
+        30
+      ],
+      "table": {
+        "headers": [
+          "阶段",
+          "核心问题"
+        ],
+        "rows": [
+          [
+            "02–06 · Foundations & Bandits",
+            "如何根据反馈学会选择？"
+          ],
+          [
+            "07–09 · Modeling",
+            "当动作会改变未来，怎么描述问题？"
+          ],
+          [
+            "10–12 · Planning → Learning",
+            "如何比较整段未来，并改进策略？"
+          ]
+        ]
+      }
+    }
+  ],
+  "source": "01_Introduction.pdf",
+  "lab": null
+}

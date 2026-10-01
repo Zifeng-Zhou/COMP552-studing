@@ -1,0 +1,19 @@
+{
+  "draft": true,
+  "id": "13",
+  "title": "新章节标题",
+  "englishTitle": "New Chapter",
+  "group": "求解 · Planning & Learning",
+  "summary": "说明这一章解决什么问题。",
+  "takeaway": "先用一句中文讲清本章最重要的概念。",
+  "source": "13_New Lecture.pdf",
+  "terms": [{"en":"English term","zh":"中文术语","meaning":"通俗解释。"}],
+  "sections": [{
+    "id":"intuition","title":"先理解直觉",
+    "paragraphs":["根据新课件填写讲解，保留关键英文名词。","解释新概念与前面章节的关系。"],
+    "pages":[1],
+    "example":{"title":"教学例子","text":"填入一个与原概念一致的具体例子。"},
+    "formula":{"label":"公式名称","text":"在这里填写 Unicode 数学表达式","symbols":["符号：含义"]},
+    "note":{"title":"容易混淆的地方","text":"写清适用条件。"}
+  }]
+}

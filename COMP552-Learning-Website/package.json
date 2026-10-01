@@ -1,0 +1,6 @@
+{
+  "name": "comp552-learning-notebook", "version": "1.0.0", "private": true,
+  "description": "Bilingual, extensible reinforcement learning notes based on COMP442/552 lectures",
+  "scripts": {"build": "node scripts/build.mjs", "check": "node scripts/check.mjs", "test": "node --test scripts/math.test.cjs", "dev": "node scripts/serve.mjs", "add:chapter": "node scripts/add-chapter.mjs"},
+  "engines": {"node": ">=20"}
+}

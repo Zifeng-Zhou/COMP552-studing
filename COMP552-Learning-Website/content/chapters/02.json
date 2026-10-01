@@ -1,0 +1,126 @@
+{
+  "id": "02",
+  "title": "把数学符号翻译成直觉",
+  "englishTitle": "Preliminaries",
+  "group": "起点 · Foundations",
+  "summary": "期望不是最可能的结果；梯度不是答案，而是“下一步往哪里改”的方向。",
+  "takeaway": "Probability 描述不确定性，Expectation 把不确定结果加权平均，Gradient 帮我们调整参数。",
+  "terms": [
+    {
+      "en": "Expectation",
+      "zh": "期望",
+      "meaning": "按概率加权的平均结果。"
+    },
+    {
+      "en": "Prior / Posterior",
+      "zh": "先验 / 后验",
+      "meaning": "观察数据之前 / 之后对未知量的判断。"
+    },
+    {
+      "en": "Gradient ascent",
+      "zh": "梯度上升",
+      "meaning": "沿局部增加目标的方向更新参数。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "random",
+      "title": "Random variable：随机的是结果",
+      "paragraphs": [
+        "Random variable（随机变量）用数值表示随机结果。例如一次推荐是否被点击，可设为 X=1 或 X=0。分布告诉我们各个数值出现的概率。",
+        "离散概率之和必须是 1；连续变量使用 density（概率密度），某段区间的概率需要积分。密度值本身不是“取某个精确值的概率”。"
+      ],
+      "pages": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "id": "expectation",
+      "title": "Expectation：按概率加权平均",
+      "paragraphs": [
+        "如果奖励有 80% 概率为 0、20% 概率为 10，那么期望是 2。一次实验只可能得到 0 或 10，不会因此得到 2。期望描述的是分布的平均水平。",
+        "一般函数 g(X) 也可以求期望；RL 中我们会对奖励、Return 和梯度估计求期望。"
+      ],
+      "pages": [
+        7,
+        8
+      ],
+      "formula": {
+        "label": "离散与连续的同一思想",
+        "text": "E[g(X)] = Σₓ p(x) g(x)\nE[g(X)] = ∫ p(x) g(x) dx",
+        "symbols": [
+          "p(x)：概率质量 / 密度",
+          "g(x)：关心的数值"
+        ]
+      },
+      "lab": "expectation"
+    },
+    {
+      "id": "bayes",
+      "title": "Bayes rule：看到新数据，更新判断",
+      "paragraphs": [
+        "假设餐厅是“高点击率”或“低点击率”两种类型，你还不知道是哪一种。Prior 是看数据之前的判断；Likelihood 是假设某种类型为真时，这些数据出现的可能性；Posterior 是看过数据之后的判断。"
+      ],
+      "pages": [
+        9
+      ],
+      "formula": {
+        "label": "Bayes rule",
+        "text": "P(H | D) = P(D | H) P(H) / P(D)",
+        "symbols": [
+          "H：未知假设",
+          "D：观察数据"
+        ]
+      },
+      "example": {
+        "title": "教学例子 · 一次点击",
+        "text": "先验 P(高)=0.5，高类型点击率 0.8、低类型 0.2。观察到点击后，P(高|点击)=0.8×0.5/(0.8×0.5+0.2×0.5)=0.8。"
+      }
+    },
+    {
+      "id": "gradient",
+      "title": "Gradient：告诉参数往哪边走",
+      "paragraphs": [
+        "把 J(θ) 想成地形高度。想最大化 J，就沿梯度方向上坡；想最小化 loss，就沿负梯度方向下坡。这解释了 RL 常写加号，而最小化损失常写减号。",
+        "α 是 step size（步长 / 学习率）：步子太小会慢，太大可能跨过峰顶甚至发散。梯度只描述当前位置的局部变化，不保证找到全局最优。"
+      ],
+      "pages": [
+        11,
+        12
+      ],
+      "formula": {
+        "label": "Gradient ascent",
+        "text": "θ ← θ + α ∇θ J(θ)",
+        "symbols": [
+          "θ：可调参数",
+          "α：步长",
+          "∇θJ：目标对参数的梯度"
+        ]
+      },
+      "example": {
+        "title": "教学例子 · 手算一步",
+        "text": "J(θ)=−(θ−3)²，梯度为 −2(θ−3)。当 θ=0、α=0.1，新的 θ=0+0.1×6=0.6，更接近峰顶 3。"
+      }
+    },
+    {
+      "id": "stochastic",
+      "title": "Stochastic gradient：用样本提供方向",
+      "paragraphs": [
+        "RL 中通常不知道完整奖励分布，无法精确算出全部期望。可以用一个样本构造 g(θ)，只要在相应条件下 E[g(θ)]=∇J(θ)，就得到无偏的随机梯度估计。",
+        "单次样本可能指错方向，平均方向仍然正确。因此一次更新后奖励下降并不自动说明算法错了；需要区分随机波动和系统性错误。"
+      ],
+      "pages": [
+        13
+      ],
+      "formula": {
+        "label": "用可观测样本代替未知期望",
+        "text": "θ ← θ + α g(θ)\nE[g(θ)] = ∇θJ(θ)",
+        "symbols": []
+      }
+    }
+  ],
+  "source": "02_Preliminaries.pdf",
+  "lab": null
+}

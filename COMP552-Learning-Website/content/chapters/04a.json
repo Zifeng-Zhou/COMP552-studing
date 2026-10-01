@@ -1,0 +1,98 @@
+{
+  "id": "04a",
+  "title": "学准了，不代表每次都选对",
+  "englishTitle": "Regret & Convergence · Addendum",
+  "group": "选择 · Bandits",
+  "summary": "用 Regret 看学习代价，并区分“估计收敛”和“行为最优”。",
+  "takeaway": "固定 ε>0 会一直探索：Q 可以收敛到真值，但次优动作仍会被持续选择，所以一般会产生线性 regret。",
+  "terms": [
+    {
+      "en": "Regret",
+      "zh": "遗憾 / 机会损失",
+      "meaning": "相对于每次选最佳 arm，少得到的期望奖励。"
+    },
+    {
+      "en": "Sublinear regret",
+      "zh": "次线性遗憾",
+      "meaning": "累计损失比 T 增长慢，平均每步损失趋零。"
+    },
+    {
+      "en": "Gap Δᵢ",
+      "zh": "价值差距",
+      "meaning": "最佳均值与 arm i 均值的差。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "regret",
+      "title": "Regret 衡量“学习花了多少代价”",
+      "paragraphs": [
+        "把一个知道最佳 arm 的 oracle 作为比较对象。如果它总是选最佳动作，T 步预期奖励是 Tμ*。你的期望奖励与它的差，就是 expected cumulative regret。",
+        "把损失按 arm 拆开：每选一次次优 arm i，期望损失 Δᵢ；总损失就是 gap 乘预期采样次数再求和。"
+      ],
+      "pages": [
+        4,
+        5
+      ],
+      "formula": {
+        "label": "Expected cumulative regret",
+        "text": "L_T = Tμ* − E[Σₜ₌₁ᵀ μ(Aₜ)]\nL_T = Σᵢ (μ* − μᵢ) E[Nᵢ(T)]",
+        "symbols": [
+          "μ*：最佳 arm 的均值",
+          "Δᵢ=μ*−μᵢ"
+        ]
+      },
+      "example": {
+        "title": "教学例子 · 差距 × 次数",
+        "text": "最佳均值为 2；一个均值 1.5 的 arm 被选 40 次，贡献 regret 0.5×40=20。这里比较的是期望，不是把某次随机幸运也当作策略优势。"
+      }
+    },
+    {
+      "id": "fixed",
+      "title": "固定 ε：知识可以正确，行为仍然不最优",
+      "paragraphs": [
+        "固定 ε 且均匀探索时，每个 arm 都会持续得到样本。在标准独立平稳奖励及适当估计条件下，Q 可以收敛。",
+        "但探索不会消失。如果存在次优 arm，最终每步奖励趋近 (1−ε)μ*+εμ平均，小于 μ*。每一步仍有常数大小的期望损失，累积起来就是 linear regret。"
+      ],
+      "pages": [
+        6
+      ],
+      "formula": {
+        "label": "三个均值为 2、1.5、0.5 的 arms",
+        "text": "μ平均 = 4/3\nε=0.1：长期平均奖励 ≈ 1.9333\n每步期望损失 ≈ 0.0667",
+        "symbols": []
+      },
+      "lab": "regret"
+    },
+    {
+      "id": "decay",
+      "title": "衰减 ε：逐渐减少探索，但不要过早停止",
+      "paragraphs": [
+        "让 εₜ 随时间下降，可以让行为越来越偏向最优动作。关键不是“下降就行”，而是兼顾持续探索与越来越多的利用。",
+        "常见思想是 εₜ→0，同时累计探索次数仍无限增长。例如适当设计的 1/t 型 schedule。具体 regret 速率依赖系数、gap 和奖励假设；衰减太快会让早期误判难以纠正。"
+      ],
+      "pages": [
+        7
+      ]
+    },
+    {
+      "id": "sublinear",
+      "title": "Sublinear 的含义比图形更重要",
+      "paragraphs": [
+        "Lₜ/T→0，意味着平均每步损失趋于零，也就是平均奖励趋近 μ*。累计 regret 本身不必趋零，甚至通常还会继续增长。",
+        "课件介绍的经典 UCB 在标准奖励条件和合适参数下具有对数级 regret。这比线性增长慢得多，但不代表任意一次短跑实验都胜过 ε-greedy。"
+      ],
+      "pages": [
+        4,
+        8,
+        9
+      ],
+      "note": {
+        "title": "演示与理论分开看",
+        "text": "本站 regret 滑块展示的是估计已准确后的固定 ε 长期损失率，不包含开始学习时的估计误差。Bandit 交互图则是一条可复现的随机样本轨迹。"
+      }
+    }
+  ],
+  "source": "04a_Addendum.pdf",
+  "lab": null
+}

@@ -1,0 +1,128 @@
+{
+  "id": "07",
+  "title": "当环境开始变化",
+  "englishTitle": "Beyond Bandits",
+  "group": "建模 · Modeling",
+  "summary": "区分“奖励规律变了”“看到不同情境”和“动作改变未来”这三件事。",
+  "takeaway": "Contextual Bandit 根据当前 context 做选择；完整的 sequential decision making 还必须考虑动作对未来状态的影响。",
+  "terms": [
+    {
+      "en": "Non-stationary",
+      "zh": "非平稳",
+      "meaning": "奖励分布随时间变化。"
+    },
+    {
+      "en": "Contextual bandit",
+      "zh": "情境老虎机",
+      "meaning": "先观察 context，再做单步选择。"
+    },
+    {
+      "en": "Sequential decision making",
+      "zh": "序贯决策",
+      "meaning": "当前动作会影响之后的决策处境。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "online",
+      "title": "一边学，一边承担选择结果",
+      "paragraphs": [
+        "标准 bandit 目标在探索过程中就计算奖励。学习者必须自己决定收集哪些数据，还要尽量少为收集信息付出代价。",
+        "如果任务只关心探索结束后选出的最终动作，可以形成另一种问题目标；不能直接拿这种训练—测试划分替代标准累计奖励目标。"
+      ],
+      "pages": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "id": "stationarity",
+      "title": "随机变化不等于 non-stationary",
+      "paragraphs": [
+        "一台机器这次给 0、下次给 1，只要产生它们的分布没有变，就是 stationary。Non-stationary 指的是分布本身在变，例如某家餐厅换了厨师，平均口味变了。",
+        "固定步长的 Q 更新会逐渐遗忘旧数据，较适合追踪变化。样本平均把所有过去数据同等对待，历史越长，新情况越难影响平均。"
+      ],
+      "pages": [
+        12,
+        13,
+        14
+      ],
+      "formula": {
+        "label": "常数步长：近期经验权重更高",
+        "text": "Qₙ = (1−α)ⁿQ₀ + α Σⱼ₌₁ⁿ (1−α)ⁿ⁻ʲ Rⱼ",
+        "symbols": [
+          "α∈(0,1]",
+          "越旧的 R，权重越小"
+        ]
+      },
+      "note": {
+        "title": "混合分布也可以是平稳的",
+        "text": "若每轮独立地按固定比例抽取某种隐藏情境，整体边缘奖励分布仍可能固定。仅仅“有两种奖励来源”并不自动构成非平稳。"
+      }
+    },
+    {
+      "id": "context",
+      "title": "Context 帮你有条件地选择",
+      "paragraphs": [
+        "推荐场景中，先看到用户信息，再决定推荐哪类内容。不同用户群体可能喜欢不同东西，这时一个对所有人相同的动作排序就不够用了。",
+        "Contextual bandit 学习 π(a|x)。标准设置中，动作不控制未来 context 的演化，也不需要为了改变未来状态而牺牲当前奖励。"
+      ],
+      "pages": [
+        15
+      ],
+      "example": {
+        "title": "教学例子 · 根据天气选饮品",
+        "text": "炎热时冷饮更受欢迎，寒冷时热饮更受欢迎。天气是 context。若今天卖什么不改变明天天气，这可以作为 contextual bandit 的简化模型。"
+      }
+    },
+    {
+      "id": "sequential",
+      "title": "真正进入序贯决策的分界线",
+      "paragraphs": [
+        "如果今天推荐的内容影响了用户明天的兴趣，或机器人今天的移动改变了明天的位置，动作就改变了未来处境。此时要评价一串后续结果，不能只比较当前奖励。"
+      ],
+      "pages": [
+        16,
+        17,
+        18
+      ],
+      "table": {
+        "headers": [
+          "模型",
+          "看到情境？",
+          "动作改变未来状态？",
+          "需要注意"
+        ],
+        "rows": [
+          [
+            "Stationary bandit",
+            "单一决策情境",
+            "无状态演化",
+            "奖励有噪声但分布固定"
+          ],
+          [
+            "Non-stationary bandit",
+            "可无显式情境",
+            "不是定义所必需",
+            "分布随时间变"
+          ],
+          [
+            "Contextual bandit",
+            "有 context",
+            "标准模型中不控制",
+            "学情境相关的动作选择"
+          ],
+          [
+            "MDP",
+            "有 state",
+            "可以改变",
+            "考虑长期 Return"
+          ]
+        ]
+      }
+    }
+  ],
+  "source": "07_Beyond Bandits.pdf",
+  "lab": null
+}

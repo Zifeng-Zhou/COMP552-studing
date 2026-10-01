@@ -1,0 +1,180 @@
+{
+  "id": "11",
+  "title": "让价值和策略一起变好",
+  "englishTitle": "Policy and Value Iteration",
+  "group": "求解 · Planning & Learning",
+  "summary": "Policy Iteration 交替做评估与改进；Value Iteration 把“挑更好的动作”放进每一次 backup。",
+  "takeaway": "Expectation backup 按固定策略平均；Optimality backup 对动作取 max。看清这个差别，就能区分评估与求最优。",
+  "terms": [
+    {
+      "en": "Policy improvement",
+      "zh": "策略改进",
+      "meaning": "基于当前价值，选择更好的动作。"
+    },
+    {
+      "en": "Policy iteration",
+      "zh": "策略迭代",
+      "meaning": "充分评估当前策略，再贪心改进。"
+    },
+    {
+      "en": "Value iteration",
+      "zh": "价值迭代",
+      "meaning": "反复进行 Bellman optimality backup。"
+    },
+    {
+      "en": "GPI",
+      "zh": "广义策略迭代",
+      "meaning": "价值评估与策略改进相互交替的总体思想。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "improvement",
+      "title": "一步贪心，为什么能改善长期策略？",
+      "paragraphs": [
+        "假设已经知道 Vπ，就可以算出 Qπ(s,a)。在每个状态选择 Qπ 最大的动作，含义是：比较“第一步这样做，之后按旧 π 行动”的长期结果。",
+        "在标准 MDP 的 policy improvement 条件下，这样形成的新策略不会比旧策略差。这里贪心的是长期 Q，不是即时 reward。"
+      ],
+      "pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "formula": {
+        "label": "Policy improvement",
+        "text": "π′(s) ∈ argmaxₐ Σₛ′ T(s′|s,a)[R(s,a,s′)+γVπ(s′)]",
+        "symbols": []
+      }
+    },
+    {
+      "id": "pi",
+      "title": "Policy Iteration：先评估，再改进",
+      "paragraphs": [
+        "从任意初始策略开始，先求 Vπ，再依据它改进 π。重复这个过程，直到策略不再变化。有限 MDP、准确评估及稳定的 tie-breaking 条件下，会到达最优策略。",
+        "一次充分的 policy evaluation 可能需要很多次 sweep。可以沿用上一轮 V 作为初值，而不是每次都清零。"
+      ],
+      "pages": [
+        6,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "code": "初始化 π, V\n重复：\n    V ← evaluate(π, V)\n    π_new ← greedy_policy(V)\n    如果 π_new 与 π 相同：停止\n    π ← π_new",
+      "note": {
+        "title": "并列最优时，避免无意义地来回切换",
+        "text": "有多个动作同样好时，优先保留旧动作，或使用固定的 tie-breaking 规则，避免策略在等价动作之间反复切换。"
+      }
+    },
+    {
+      "id": "gpi",
+      "title": "GPI：评估不必每次都做到底",
+      "paragraphs": [
+        "还没把当前策略评估得非常精确，也可以先改进一些行为，再继续更新价值。评估推动 V 贴近 π 的真实表现，改进推动 π 对当前 V 更贪心。",
+        "课件通过每轮只做 N 次评估，引出这类交替过程。精度和每轮成本之间有权衡，不能只比较外层迭代轮数。"
+      ],
+      "pages": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "id": "vi",
+      "title": "Value Iteration：每次更新都取最好动作",
+      "paragraphs": [
+        "Value Iteration 直接使用 optimality backup，更新每个状态的值时就对动作取 max。得到足够准确的 V* 后，再从价值中提取 greedy policy。",
+        "它不需要在每次改进前把某个固定策略完整评估到收敛。有限折扣 MDP 中，最优 Bellman operator 也是 contraction。"
+      ],
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "formula": {
+        "label": "Bellman optimality backup",
+        "text": "Vₖ₊₁(s) = maxₐ Σₛ′ T(s′|s,a)[R(s,a,s′)+γVₖ(s′)]\nπ(s) ∈ argmaxₐ Σₛ′ T(s′|s,a)[R(s,a,s′)+γV(s′)]",
+        "symbols": []
+      },
+      "lab": "iteration"
+    },
+    {
+      "id": "compare",
+      "title": "三种迭代，究竟差在哪里？",
+      "paragraphs": [
+        "它们共享“估计后果，再改善行为”的结构，但安排计算的方式不同。"
+      ],
+      "pages": [
+        29,
+        33
+      ],
+      "table": {
+        "headers": [
+          "算法",
+          "价值更新",
+          "策略更新",
+          "直观理解"
+        ],
+        "rows": [
+          [
+            "Policy evaluation",
+            "固定 π，求其 Vπ",
+            "不更新",
+            "给现有方案算分"
+          ],
+          [
+            "Policy iteration",
+            "对当前 π 充分评估",
+            "然后贪心改进",
+            "算清楚，再换方案"
+          ],
+          [
+            "GPI / modified PI",
+            "对当前 π 做部分评估",
+            "与评估交替",
+            "算一些，再改一些"
+          ],
+          [
+            "Value iteration",
+            "每次 backup 对动作取 max",
+            "最终提取 greedy policy",
+            "边算价值，边比较动作"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "implementation",
+      "title": "实现时真正要注意的事",
+      "paragraphs": [
+        "Synchronous update 使用整轮更新前的 V；in-place update 可以立即使用本轮刚更新的值。两种方式都常见，但一轮之后的数值可能不同。本站 Line World 演示采用 synchronous update，便于逐轮核对。",
+        "稠密转移时，一次全状态、全动作 backup 通常需要 O(|S|²|A|) 工作；若每个状态动作只有少数可能后继，可以利用稀疏性。模型存储与价值表存储也要分开计算。",
+        "Δ 应使用绝对值；终止状态保持为 0；停止阈值、γ、更新顺序都影响迭代次数。"
+      ],
+      "pages": [
+        30,
+        31,
+        32
+      ],
+      "details": {
+        "title": "把复杂度的假设写清楚",
+        "paragraphs": [
+          "已固定确定性策略时，每状态只需计算它选择的动作，稠密 policy evaluation 的一轮通常为 O(|S|²)。一般随机策略显式遍历全部动作则还有 |A| 因子。",
+          "稠密 T 占 O(|S|²|A|)，状态价值 V 只占 O(|S|)，确定性策略表也只占 O(|S|)。这解释了“价值表很小，但完整模型很大”。"
+        ]
+      }
+    }
+  ],
+  "source": "11_Policy and Value Iteration.pdf",
+  "lab": null
+}

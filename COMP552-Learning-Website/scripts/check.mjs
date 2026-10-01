@@ -1,0 +1,11 @@
+import {validate} from './validate.mjs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+import {readFile} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const count=await validate(root);
+for(const f of ['app.js','labs.js','math.js'])execFileSync(process.execPath,['--check',path.join(root,'dist/assets',f)]);
+const html=await readFile(path.join(root,'dist/index.html'),'utf8');
+for(const match of html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g))await readFile(path.join(root,'dist',match[1]));
+console.log(`Validated ${count} chapters, source page ranges, lab types, JavaScript syntax and local HTML assets.`);

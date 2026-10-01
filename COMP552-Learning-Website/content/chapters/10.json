@@ -1,0 +1,166 @@
+{
+  "id": "10",
+  "title": "从当前一步，看见整个未来",
+  "englishTitle": "Policy and Value Functions",
+  "group": "求解 · Planning & Learning",
+  "summary": "V 看一个状态，Q 看状态中的一个动作；Bellman 把长远价值拆成眼前奖励和下一步价值。",
+  "takeaway": "Vπ 与 Qπ 都评价“之后继续遵循 π”的长期回报。Bellman expectation equation 中的平均由策略 π 决定。",
+  "terms": [
+    {
+      "en": "Vπ(s)",
+      "zh": "状态价值",
+      "meaning": "从 s 出发，遵循 π 的预期 Return。"
+    },
+    {
+      "en": "Qπ(s,a)",
+      "zh": "动作价值",
+      "meaning": "先在 s 执行 a，之后遵循 π 的预期 Return。"
+    },
+    {
+      "en": "Bellman equation",
+      "zh": "贝尔曼方程",
+      "meaning": "价值之间的递归关系。"
+    },
+    {
+      "en": "Policy evaluation",
+      "zh": "策略评估",
+      "meaning": "给定 π，求它的价值。"
+    }
+  ],
+  "sections": [
+    {
+      "id": "policy",
+      "title": "Policy 可以随机，环境也可以随机",
+      "paragraphs": [
+        "MDP 策略写成 π(a|s)。在常见的有限状态、有限动作、无限时域折扣 MDP 中，存在 deterministic stationary optimal policy；“最优策略存在”不等于“所有最优策略都唯一且确定”。",
+        "有限时域时，最佳动作可以依赖剩余时间，需要使用 πₜ 或把时间纳入状态。课件先聚焦可用 Markov 策略求解的标准设置。"
+      ],
+      "pages": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "example": {
+        "title": "教学例子 · 枚举很快变得不可行",
+        "text": "若有 20 个状态，每个状态 4 个可用动作，确定性平稳策略就有 4²⁰ 种。没有必要一个个完整试遍，后面会利用价值的递归关系。"
+      }
+    },
+    {
+      "id": "vq",
+      "title": "V 和 Q：是否先指定一个动作？",
+      "paragraphs": [
+        "Vπ(s) 不指定下一动作，直接按 π 选择。Qπ(s,a) 先固定第一步动作 a，之后才继续遵循 π。上标 π 提醒你：同样一个状态，在不同后续策略下价值可能不同。",
+        "MDP 的 Q 包含未来奖励；Bandit 的 q* 只需考虑当前一步奖励。这是从 Bandit 到 MDP 的一个关键升级。"
+      ],
+      "pages": [
+        21,
+        22,
+        23,
+        25
+      ],
+      "formula": {
+        "label": "两个条件期望",
+        "text": "Vπ(s) = Eπ[Gₜ | Sₜ=s]\nQπ(s,a) = Eπ[Gₜ | Sₜ=s,Aₜ=a]",
+        "symbols": []
+      }
+    },
+    {
+      "id": "average",
+      "title": "知道 Q，怎样得到 V？",
+      "paragraphs": [
+        "既然 V 的下一动作由 π 选择，就把各动作的 Q 按 π 的概率加权平均。求当前策略的 V 时使用平均，不是直接取最大值。"
+      ],
+      "pages": [
+        26
+      ],
+      "formula": {
+        "label": "从 action value 到 state value",
+        "text": "Vπ(s) = Σₐ π(a|s) Qπ(s,a)",
+        "symbols": []
+      },
+      "example": {
+        "title": "教学例子 · 价值不是自动取 max",
+        "text": "两个动作 Q 值为 2 和 6，策略分别以 75%、25% 概率选择，则 V=0.75×2+0.25×6=3。只有把策略改为总选第二个动作，第一步才会取到 6。"
+      }
+    },
+    {
+      "id": "bellman",
+      "title": "知道下一状态的 V，怎样得到 Q？",
+      "paragraphs": [
+        "先看执行 a 带来的即时奖励，再看可能到达的每个 s′，把后续 Vπ(s′) 按转移概率加权、乘以 γ。这就把一个无限长的求和，压缩成一次局部计算。",
+        "两层平均各有职责：T 对环境后果求平均；π 对 Agent 的动作求平均。"
+      ],
+      "pages": [
+        16,
+        27,
+        28,
+        29,
+        30
+      ],
+      "formula": {
+        "label": "Bellman expectation equations",
+        "text": "Qπ(s,a) = Σₛ′ T(s′|s,a) [R(s,a,s′)+γVπ(s′)]\nVπ(s) = Σₐ π(a|s) Σₛ′ T(s′|s,a) [R(s,a,s′)+γVπ(s′)]",
+        "symbols": [
+          "R(s,a)=Σₛ′T(s′|s,a)R(s,a,s′)"
+        ]
+      },
+      "lab": "bellman",
+      "details": {
+        "title": "Q 自己的 Bellman 递归式",
+        "paragraphs": [
+          "把上式的 Vπ(s′) 换成 Σₐ′π(a′|s′)Qπ(s′,a′)，就得到 Q 对下一步 Q 的递归。",
+          "Qπ(s,a)=Σₛ′T(s′|s,a)[R(s,a,s′)+γΣₐ′π(a′|s′)Qπ(s′,a′)]。先环境转移，再由策略选下一动作。"
+        ]
+      }
+    },
+    {
+      "id": "evaluation",
+      "title": "Policy evaluation：固定策略，只更新价值",
+      "paragraphs": [
+        "给定 π 后，Bellman 方程是一组关于 V 的线性方程。可以用线性代数求解，也可以反复做 Bellman backup，让当前估计逐渐接近一致的解。",
+        "这里没有“找更好的动作”：π 始终固定。反复评估一个差策略，只会更准确地知道它差在哪里，不会自动让策略变好。"
+      ],
+      "pages": [
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "formula": {
+        "label": "Iterative policy evaluation",
+        "text": "Vₖ₊₁(s) = Σₐ π(a|s) Σₛ′ T(s′|s,a)[R+γVₖ(s′)]\nΔ = maxₛ |Vₖ₊₁(s)−Vₖ(s)|",
+        "symbols": []
+      },
+      "note": {
+        "title": "终止状态的价值与进入奖励分开",
+        "text": "到达终止状态的奖励在转移时计算；终止后没有未来奖励，设 V(terminal)=0。不要把进入时的 +1 又放进 terminal value，导致重复计算。"
+      }
+    },
+    {
+      "id": "convergence",
+      "title": "什么时候可以停止？",
+      "paragraphs": [
+        "有限折扣 MDP 的 Bellman expectation operator 是 contraction：γ<1 时重复更新会靠近唯一的 Vπ。γ 越接近 1，迭代通常越慢。",
+        "实践中使用 max absolute change Δ 和阈值停止，并设置最大轮数。Δ 小是停止判据，不应在不说明条件的情况下把它直接称为真实误差。γ=1 的 episodic 情况需额外终止性条件。"
+      ],
+      "pages": [
+        35,
+        36
+      ],
+      "details": {
+        "title": "线性方程形式 · 辅助解释",
+        "paragraphs": [
+          "将策略下的奖励向量记为 rπ，转移矩阵记为 Pπ，则 Vπ=rπ+γPπVπ。",
+          "即 (I−γPπ)Vπ=rπ。实际计算可解线性系统，不必显式求逆。这个形式帮助理解“固定 π 以后是在求价值”。"
+        ]
+      }
+    }
+  ],
+  "source": "10_Policy and Value Functions.pdf",
+  "lab": null
+}

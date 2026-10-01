@@ -1,0 +1,67 @@
+[
+  {
+    "filename": "01_Introduction.pdf",
+    "pages": 40,
+    "sha256": "f429591cd33a4f4fbd224e91954f750ca7772d5710bdf70a0ec463099579e7df"
+  },
+  {
+    "filename": "02_Preliminaries.pdf",
+    "pages": 13,
+    "sha256": "c59a04f734c4badc9eb07d814e751d178656fdd556af1018e0842766433f0a15"
+  },
+  {
+    "filename": "03_Bandits.pdf",
+    "pages": 12,
+    "sha256": "ab34b490319d34158d35697454c25bd2b3657d0be1f5a616bce4972a1265122f"
+  },
+  {
+    "filename": "04_Value-based Methods.pdf",
+    "pages": 23,
+    "sha256": "1f4916def1261b83120b7ee27285b33fb8aea4173c1c5b892e3eb324c4398fcd"
+  },
+  {
+    "filename": "04a_Addendum.pdf",
+    "pages": 9,
+    "sha256": "574893ad35e11668d474e9567b18d49b3eaeefabfbe0881ee5a8bc16553d65c5"
+  },
+  {
+    "filename": "05_Policy-based Methods.pdf",
+    "pages": 35,
+    "sha256": "088fc49523db3b11cd38e8c26a8bdf3896ffb8783db826bcd30eebf41ebd7e67"
+  },
+  {
+    "filename": "06_Hybrid Methods.pdf",
+    "pages": 19,
+    "sha256": "8fb8e73789bdc86fd2ad97fa9c4724137e6ce461bd0202f563ce5ccfdd5fbd37"
+  },
+  {
+    "filename": "07_Beyond Bandits.pdf",
+    "pages": 18,
+    "sha256": "64c54fdb51e799fd81d64fe9f44ce7fe4b198be513ef0f3a9bca534603a32d03"
+  },
+  {
+    "filename": "08_States and Actions.pdf",
+    "pages": 31,
+    "sha256": "10444e80f05b894449ac60c6021e3be5aca46f0df829703f371dd866ae4668e1"
+  },
+  {
+    "filename": "09_Markov Decision Processes.pdf",
+    "pages": 22,
+    "sha256": "93f6b2a6ce6876d1622eb24bf192a4edeb15e847e9a04ac96fdb89bb4993efee"
+  },
+  {
+    "filename": "10_Policy and Value Functions.pdf",
+    "pages": 36,
+    "sha256": "8ef2f1abda6ae7cf85640f7271e6ab97301e7067b6c292c29a75ebc33b26ba8a"
+  },
+  {
+    "filename": "11_Policy and Value Iteration.pdf",
+    "pages": 37,
+    "sha256": "687d08392f25272486a74cd61352f2d3a6aba9f83bc0530c33b7034185d4bf3a"
+  },
+  {
+    "filename": "12_From Planning to Learning.pdf",
+    "pages": 12,
+    "sha256": "4bcd57914ed53f75964638445a0e864b4b92dcc4ee6909020f3cd3f7e18f172e"
+  }
+]
