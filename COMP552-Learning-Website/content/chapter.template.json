@@ -1,12 +1,12 @@
 {
   "draft": true,
-  "id": "13",
+  "id": "29",
   "title": "新章节标题",
   "englishTitle": "New Chapter",
   "group": "求解 · Planning & Learning",
   "summary": "说明这一章解决什么问题。",
   "takeaway": "先用一句中文讲清本章最重要的概念。",
-  "source": "13_New Lecture.pdf",
+  "source": "29_New Lecture.pdf",
   "terms": [{"en":"English term","zh":"中文术语","meaning":"通俗解释。"}],
   "sections": [{
     "id":"intuition","title":"先理解直觉",

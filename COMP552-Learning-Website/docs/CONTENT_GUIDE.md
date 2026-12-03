@@ -6,7 +6,7 @@
 
 ## 基本操作
 
-运行 `npm run add:chapter -- --id 13 --title "Temporal-Difference Learning"` 会创建新文件，已经存在的文件不会被覆盖。创建的是草稿，必须填好并删除 `draft:true` 才能构建。也可以直接复制 `content/chapter.template.json`，手工改名。
+运行 `npm run add:chapter -- --id 29 --title "新课件标题"` 会创建新文件，已经存在的文件不会被覆盖。创建的是草稿，必须填好并删除 `draft:true` 才能构建。也可以直接复制 `content/chapter.template.json`，手工改名。
 
 目录由 `content/chapters/` 自动生成，按文件名自然排序。沿用 `01.json`、`04a.json`、`13.json` 这样的编号。`id` 必须唯一，使用英文字母、数字或短横线。
 

@@ -1,8 +1,8 @@
 # COMP552 · 强化学习笔记
 
-基于 Rice COMP 442/552 Fall 2026（Vaibhav Unhelkar）13 份课件整理的中英结合学习网站。中文解释直觉，保留英文专业术语；没有练习题、考试或答题环节。
+基于 Rice COMP 442/552 的 29 份课件整理的中英结合学习网站。课程讲师为 Vaibhav Unhelkar。第 25 讲沿用 Fall 2025 版，由 Bill Qian 提供幻灯片、Vaibhav Unhelkar 改编，其余课件按 Fall 2026 课程整理。中文解释直觉，保留英文专业术语；没有练习题、考试或答题环节。
 
-- 13 个章节，64 个知识片段，逐节标注课件文件名和 PDF 页码。
+- 29 个章节，171 个知识片段，逐节标注课件文件名和 PDF 页码。
 - 7 个可调演示：Expectation、ε-greedy / UCB、固定 ε 的 Regret、Softmax 与 Policy Gradient、Discount、Bellman backup、Line World 迭代。
 - 章节目录、学习地图、术语速查、移动端布局、键盘操作。
 - HTML / CSS / JavaScript；没有运行时依赖、API key、后端或 CDN。离线也可阅读。
@@ -45,11 +45,11 @@ git push -u origin main
 ## 增加下一份课件
 
 ```bash
-npm run add:chapter -- --id 13 --title "新课件的标题"
+npm run add:chapter -- --id 29 --title "新课件的标题"
 ```
 
-1. 编辑 `content/chapters/13.json`：填写标题、讲解、公式、例子、术语和 PDF 页码。
-2. 将新课件的文件名、页数加入 `content/sources.json`，例如 `{"filename":"13_New Lecture.pdf","pages":25}`。
+1. 编辑 `content/chapters/29.json`：填写标题、讲解、公式、例子、术语和 PDF 页码。
+2. 将新课件的文件名、页数加入 `content/sources.json`，例如 `{"filename":"29_New Lecture.pdf","pages":25}`。
 3. 完成内容核对后删除 `draft: true` 字段。
 4. 执行 `npm run build` 与 `npm run check`，打开网站检查。推送 GitHub 后自动发布。
 
@@ -92,5 +92,7 @@ npm test
 - Baseline 的无偏条件、课件更新平均值的先后顺序差异已注明。
 - 教学实例和模拟曲线不冒充课件实验结果。Bandit 图是一条固定种子随机轨迹。
 - Line World 遵循课件转移与奖励；默认 γ=0.9，可切至课件的 1；采用同步更新。
-- 当前课程到 From Planning to Learning 为止，不把尚未提供的后续算法作为已覆盖内容。
+- 第 18–21 章接续策略梯度，涵盖 REINFORCE、Actor–Critic、DDPG 与离策略学习。第 22–28 章介绍反馈与示范、逆强化学习、蒙特卡洛树搜索、部分可观测决策、奖励设计与负责任的强化学习。
+- 第 13–17 章从 COMP552-Chapters-13-17.zip 内容包合入，来源页数与 SHA-256 沿用包内记录。包内未附原始 PDF，本次仅验证内容结构及页码范围，未独立复核原图公式、页码对应关系或 PDF 校验值。
+- 第 18–28 章的引用使用原始 PDF 页序，页数与 SHA-256 已登记在 `content/sources.json`。
 - 网站内容为重述和讲解，不附带原 PDF；原课件作者及原材料权利不变。

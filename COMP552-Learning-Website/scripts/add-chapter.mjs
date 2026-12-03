@@ -3,7 +3,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const args=process.argv.slice(2),get=(k,def)=>{const i=args.indexOf('--'+k);return i>=0?args[i+1]:def};
 const id=get('id'),title=get('title','新章节标题');
-if(!id||!/^[a-zA-Z0-9-]+$/.test(id))throw Error('Usage: npm run add:chapter -- --id 13 --title "章节标题"');
+if(!id||!/^[a-zA-Z0-9-]+$/.test(id))throw Error('Usage: npm run add:chapter -- --id 29 --title "章节标题"');
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const template=JSON.parse(await readFile(path.join(root,'content/chapter.template.json'),'utf8'));
 Object.assign(template,{id,title,source:`${id}_New Lecture.pdf`});
