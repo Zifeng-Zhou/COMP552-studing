@@ -63,5 +63,85 @@
     "filename": "12_From Planning to Learning.pdf",
     "pages": 12,
     "sha256": "4bcd57914ed53f75964638445a0e864b4b92dcc4ee6909020f3cd3f7e18f172e"
+  },
+  {
+    "filename": "13_Policy Evaluation using Data.pdf",
+    "pages": 55,
+    "sha256": "efc056b0992f2d6d7351abebfb8c75041103dfb3413d9c543372e5fdc35bc448"
+  },
+  {
+    "filename": "14_Value-based RL.pdf",
+    "pages": 33,
+    "sha256": "fa1cc7898018cf7792bf1d6330d36675cf9b3a3334786f965c623deafe09d484"
+  },
+  {
+    "filename": "15_Q Learning with Function Approximation.pdf",
+    "pages": 53,
+    "sha256": "12789b6779e48db70b7048482682219f3e43408301c44a8322c12030e2b797b0"
+  },
+  {
+    "filename": "16_Deep Deterministic Policy Gradient.pdf",
+    "pages": 19,
+    "sha256": "3051e6cb8ad69328ac3f8e6da6997443f0060603fa1ff6948ea7f5966c66c076"
+  },
+  {
+    "filename": "17_Policy Gradients.pdf",
+    "pages": 25,
+    "sha256": "2ee88f727301b4e5f840cc3813406a602042fbb9f84ef58aa22c62df8e3e0d5e"
+  },
+  {
+    "filename": "18_REINFORCE.pdf",
+    "pages": 26,
+    "sha256": "ab94c3917de4a49e8e7d469467913c9030eb2f7705d3c9c7287cd20fddf3c28d"
+  },
+  {
+    "filename": "19_Actor Critic.pdf",
+    "pages": 16,
+    "sha256": "9c6225d2b335cd5da97d7270b9b48070655ba91d8a00a71650758911f73f1fca"
+  },
+  {
+    "filename": "20_DDPG Reprise.pdf",
+    "pages": 34,
+    "sha256": "9c311a50f0ef5fe0f25d0c76c7abff2dc5092d0e05c6fc182ddc298626165fdc"
+  },
+  {
+    "filename": "21_Off-policy RL.pdf",
+    "pages": 32,
+    "sha256": "ed4c85f655319fea8188312e0e1ce2ecc553eb9cc9fdd30d0c815873ce9ed978"
+  },
+  {
+    "filename": "22_Beyond Reinforcement.pdf",
+    "pages": 7,
+    "sha256": "94a3e8e2e571fd1bd5fd4b5c19714253e55ffd394930b2fc1edee9508f71b7f7"
+  },
+  {
+    "filename": "23_Imitation Learning.pdf",
+    "pages": 27,
+    "sha256": "1bc08b3716f02bfe60687c080ba654cfc8f5f5ba145fb2561909a9304067ee4c"
+  },
+  {
+    "filename": "24_Inverse RL.pdf",
+    "pages": 28,
+    "sha256": "0039f7c4983760d366068251346fdb10eb9dc33b70fa1967c20be022cef96aa2"
+  },
+  {
+    "filename": "25_MCTS.pdf",
+    "pages": 54,
+    "sha256": "c63e25d25d02358d80c5171a2fbd63599be4419fe792737e33bdf5b832e32b41"
+  },
+  {
+    "filename": "26_Partial Observability.pdf",
+    "pages": 25,
+    "sha256": "dd45e491ebf5378684d2d1e31f300e13ddd728b7ce385edceabbd91b2841e4cb"
+  },
+  {
+    "filename": "27_Reward Design.pdf",
+    "pages": 32,
+    "sha256": "35262f6a943d60faecd3f9ac65f6a3173583bde15bc6981efe20aab964e59209"
+  },
+  {
+    "filename": "28_Responsible RL.pdf",
+    "pages": 38,
+    "sha256": "d198dba03ffe30a570cb5b9810222aa4d3bafa4b9dc62ee854d2ae1ab6ad50f9"
   }
 ]
